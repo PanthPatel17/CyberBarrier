@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Cyber Barrier",
+  "version": "1.2.1",
+  "description": "Real-time web security scanner: local phishing/malware heuristics plus optional VirusTotal reputation lookups.",
+  "permissions": ["storage", "tabs", "activeTab", "scripting", "notifications", "webNavigation", "downloads"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cyber Barrier",
+    "default_icon": { "48": "icons/icon.png", "128": "icons/icon.png" }
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "run_at": "document_idle",
+      "js": ["content.js"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/icon.png"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ],
+  "icons": { "48": "icons/icon.png", "128": "icons/icon.png" }
+}

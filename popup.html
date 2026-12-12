@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cyber Barrier</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="brand-header">
+    <img src="icons/icon.png" alt="Cyber Barrier shield C emblem" />
+    <div class="brand-copy">
+      <div class="name">CYBER BARRIER</div>
+      <div class="sub">LAYERED CYBER SECURITY SCANNER</div>
+    </div>
+  </header>
+
+  <nav>
+    <button data-tab="dashboard">Dashboard</button>
+    <button data-tab="scan" class="active">Page</button>
+    <button data-tab="file">Scan a File</button>
+    <button data-tab="history">History</button>
+    <button data-tab="reports">Reports</button>
+    <button data-tab="settings">Settings</button>
+    <button data-tab="about">Info</button>
+  </nav>
+
+  <main>
+    <section id="tab-dashboard" class="hide">
+      <div id="dashboardStats" class="stats-grid"></div>
+      <h3>Recent activity</h3>
+      <div id="dashboardRecent"></div>
+    </section>
+
+    <section id="tab-scan">
+      <div class="verdict">
+        <div class="dot" id="vDot">…</div>
+        <div>
+          <h2 id="vLabel">Scanning…</h2>
+          <div class="host" id="vHost"></div>
+        </div>
+        <div class="score"><b id="vScore">–</b>risk score</div>
+      </div>
+
+      <h3>Local checks</h3>
+      <div id="checks"></div>
+
+      <h3>Reputation (optional)</h3>
+      <div id="vtResult"></div>
+      <button class="btn primary" id="vtScan">Scan with VirusTotal</button>
+      <div class="row"><button class="btn" id="rescan">Re-run local scan</button></div>
+      <p class="note">Local checks never leave your browser. VirusTotal is only contacted when you press the button above.</p>
+    </section>
+
+    <section id="tab-file" class="hide">
+      <div class="drop" id="drop">Click to choose a file<br /><span style="font-size:11px">Hashed locally with SHA-256 first — the file itself is never sent unless you choose to upload it.</span></div>
+      <input type="file" id="file" class="hide" />
+      <div id="fileOut"></div>
+    </section>
+
+    <section id="tab-history" class="hide">
+      <div id="histList"></div>
+      <div class="row"><button class="btn danger" id="clearHist">Clear history</button></div>
+    </section>
+
+    <section id="tab-reports" class="hide">
+      <h3>Security report</h3>
+      <p class="note">Generate a local report from saved page, manual file, and download scans. The report stays on your device until you export it.</p>
+      <div id="reportSummary"></div>
+      <div id="reportPreview"></div>
+      <div class="row">
+        <button class="btn primary" id="generateReport">Generate report</button>
+        <button class="btn" id="exportReport">Export CSV</button>
+      </div>
+      <div id="reportMsg"></div>
+    </section>
+
+    <section id="tab-settings" class="hide">
+      <label class="field" for="key">VirusTotal API key</label>
+      <input type="password" id="key" placeholder="Paste your key…" autocomplete="off" />
+      <div class="row">
+        <button class="btn primary" id="saveKey">Save</button>
+        <button class="btn" id="verifyKey">Verify key</button>
+        <button class="btn danger" id="clearKey">Remove</button>
+      </div>
+      <div id="keyMsg"></div>
+      <h3>Behaviour</h3>
+      <label class="toggle"><input type="checkbox" id="autoBlock" /> Auto-block high-risk pages</label>
+      <label class="toggle"><input type="checkbox" id="notifs" /> Desktop notification on high risk</label>
+      <p class="note">Your key is stored only in this browser's extension storage and is sent nowhere except directly to virustotal.com.</p>
+    </section>
+
+    <section id="tab-about" class="hide">
+      <h3>How this works</h3>
+      <p class="note">
+        <b>Layer 1 — URL analysis.</b> Lexical signals: raw IP hosts, deep subdomains, punycode/homograph
+        characters, typosquatting of known brands, shorteners, rare TLDs, credential keywords, odd ports.
+      </p>
+      <p class="note">
+        <b>Layer 2 — DOM analysis.</b> Once the page loads: password fields over plain HTTP, forms posting to a
+        foreign domain, hidden iframes, mixed content, wide third-party script surface, meta-refresh redirects.
+      </p>
+      <p class="note">
+        <b>Layer 3 — Reputation (optional).</b> On your click only, the URL or a file hash is checked against
+        VirusTotal's multi-engine database using your own API key.
+      </p>
+      <p class="note">
+        Scores from layers 1 and 2 are summed into Low / Medium / High risk. Heuristics can be wrong in both
+        directions, so every flag shows <i>why</i> it fired — treat it as guidance, not a verdict.
+      </p>
+      <p class="note"><b>Privacy:</b> no telemetry, no accounts, no page content collected. Everything stays in <code>chrome.storage.local</code>.</p>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

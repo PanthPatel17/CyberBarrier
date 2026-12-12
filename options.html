@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cyber Barrier settings</title>
+  <link rel="stylesheet" href="popup.css" />
+  <style>
+    body { width: auto; max-width: 720px; margin: 0 auto; padding: 24px; }
+    main { padding: 0; }
+  </style>
+</head>
+<body>
+  <header class="brand-header" style="border-radius:12px">
+    <img src="icons/icon.png" alt="Cyber Barrier shield C emblem" />
+    <div class="brand-copy">
+      <div class="name">CYBER BARRIER</div>
+      <div class="sub">LAYERED CYBER SECURITY SCANNER</div>
+    </div>
+  </header>
+  <main>
+    <h3>VirusTotal API key</h3>
+    <input type="password" id="key" placeholder="Paste your key…" autocomplete="off" />
+    <div class="row">
+      <button class="btn primary" id="saveKey">Save</button>
+      <button class="btn" id="verifyKey">Verify key</button>
+      <button class="btn danger" id="clearKey">Remove</button>
+    </div>
+    <div id="keyMsg"></div>
+    <p class="note">Get a free key at virustotal.com → your profile → API key. It is stored only in this browser and sent nowhere except virustotal.com.</p>
+
+    <h3>Behaviour</h3>
+    <label class="toggle"><input type="checkbox" id="autoBlock" /> Auto-block high-risk pages (show a warning page instead)</label>
+    <label class="toggle"><input type="checkbox" id="notifs" /> Desktop notification when a page scores high risk</label>
+
+    <h3>Data</h3>
+    <div class="row"><button class="btn danger" id="clearAll">Clear history and cached results</button></div>
+    <p class="note">Cyber Barrier sends no telemetry. Scan history never leaves your machine.</p>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

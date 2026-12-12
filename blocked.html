@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Cyber Barrier — high-risk page blocked</title>
+  <link rel="stylesheet" href="popup.css" />
+  <style>
+    body { width: auto; display: grid; place-items: center; min-height: 100vh; }
+    .card { max-width: 560px; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; }
+    h1 { color: var(--red); margin: 0 0 6px; font-size: 22px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header class="brand-header"><img src="icons/icon.png" alt="Cyber Barrier shield C emblem" /><div class="brand-copy"><div class="name">CYBER BARRIER</div><div class="sub">LAYERED CYBER SECURITY SCANNER</div></div></header>
+    <h1>This page scored as high risk</h1>
+    <p class="note" id="why"></p>
+    <p class="note">Cyber Barrier blocked it because <b>auto-block high-risk pages</b> is switched on in settings. Heuristics can be wrong — continue only if you trust this address.</p>
+    <div class="row">
+      <button class="btn" id="back">Go back</button>
+      <button class="btn danger" id="go">Continue anyway</button>
+    </div>
+  </div>
+  <script src="blocked.js"></script>
+</body>
+</html>
