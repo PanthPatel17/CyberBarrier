@@ -42,7 +42,7 @@ Completed downloads are hashed locally with SHA-256 and the **hash only** (never
 
 1. Clone your Cyber Barrier repository:
   ```bash
-   git clone <repository-url>
+   git clone https://github.com/PanthPatel17/CyberBarrier.git
   ```
 2. Unzip / open the folder.
 3. Open `chrome://extensions` in Chrome (or any Chromium browser: Edge, Brave, Arc, Opera).
@@ -124,7 +124,6 @@ cyber-barrier/
 │   └── virustotal.js  # VirusTotal API client (URL scan, hash lookup)
 └── icons/
     ├── icon.png       # Shield mark for browser toolbar
-    └── logo.png       # Full Cyber Barrier logo artwork
 ```
 
 ---
@@ -141,9 +140,7 @@ Issues and pull requests are welcome! Ideas that would help:
 
 
 
-## 📄 License
 
-MIT — see [LICENSE](LICENSE).
 
 ## ⚠️ Disclaimer
 
